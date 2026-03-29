@@ -1,0 +1,16 @@
+<h2>Add User</h2>
+<input id="name" placeholder="Name"><br>
+<input id="email" placeholder="Email"><br>
+<button onclick="add()">Add</button>
+<button onclick="goTo('index.html')">Back</button>
+
+<script>
+async function add() {
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  await window.electronAPI.addUser({ name, email });
+  alert("User added!");
+  goTo('users.html');
+}
+function goTo(p){window.location.href=p}
+</script>

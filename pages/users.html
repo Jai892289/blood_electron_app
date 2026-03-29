@@ -1,0 +1,13 @@
+<h2>User List</h2>
+<table border="1" id="userTable"></table>
+<button onclick="goTo('index.html')">Back</button>
+
+<script>
+async function loadUsers() {
+  const users = await window.electronAPI.getUsers();
+  const table = document.getElementById('userTable');
+  table.innerHTML = users.map(u => `<tr><td>${u.name}</td><td>${u.email}</td></tr>`).join('');
+}
+function goTo(p){window.location.href=p}
+loadUsers();
+</script>

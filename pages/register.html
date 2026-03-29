@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register New User</title>
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background: #ffefef;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .top-header {
+      background: white;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .top-header img {
+      height: 50px;
+      margin-right: 15px;
+    }
+
+    .form-card {
+      background: white;
+      padding: 40px;
+      border-radius: 18px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 550px;
+      object-fit: contain;
+    }
+
+    .btn-red {
+      background-color: #d60000;
+      color: white;
+      font-weight: 600;
+    }
+
+    .btn-red:hover {
+      background-color: #b30000;
+    }
+
+    .back-link {
+      color: #444;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    /* small helpers for the inline message */
+    .msg-box { margin-bottom: 16px; }
+  </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="top-header">
+  <img src="../assets/orchid-logo.png" alt="Orchid Logo">
+  <h4 class="m-0 fw-bold">Orchid - Medical Center</h4>
+</div>
+
+<!-- MAIN SECTION -->
+<div class="container-fluid mt-4">
+  <div class="row">
+
+    <!-- LEFT HALF IMAGE -->
+    <div class="col-md-7 text-center">
+      <img src="../assets/login.png" class="hero-img" alt="Illustration">
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="col-md-5 d-flex align-items-start">
+      <div class="form-card w-100">
+
+        <a href="login.html" class="back-link">← Back to Login</a>
+
+        <h3 class="fw-bold mb-4">Register New User</h3>
+
+        <!-- inline msg box will be inserted above the form when needed -->
+        <form id="registerForm" onsubmit="registerUser(); return false;">
+          <label class="fw-semibold mb-1">Full Name</label>
+          <input id="name" class="form-control mb-3" placeholder="Enter full name" autocomplete="name">
+
+          <label class="fw-semibold mb-1">Email Address</label>
+          <input id="email" class="form-control mb-3" placeholder="abc@gmail.com" autocomplete="email">
+
+          <label class="fw-semibold mb-1">Password</label>
+          <input id="password" type="password" class="form-control mb-3" placeholder="Enter password" autocomplete="new-password">
+
+          <label class="fw-semibold mb-1">Confirm Password</label>
+          <input id="confirm" type="password" class="form-control mb-3" placeholder="Confirm password" autocomplete="new-password">
+
+          <label class="fw-semibold mb-1">Counter Location</label>
+          <select id="counter" class="form-select mb-3" required>
+            <option value="">Select Counter</option>
+            <option value="reception">reception — (main building)</option>
+            <option value="counter2">Counter 2 — (New Building Floor 2)</option>
+            <option value="counter1">Counter 1 — (Main Building Floor 2)</option>
+          </select>
+
+          <label class="fw-semibold mb-1">Status</label>
+          <select id="status" class="form-select mb-4">
+            <option>Active</option>
+            <option>Inactive</option>
+          </select>
+
+          <button id="createBtn" class="btn btn-red w-100 py-2" type="submit">
+            Create User
+          </button>
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Utility: show inline message (error or success) inside the form card
+  function showMessage(msg, type = "danger", focusField = null) {
+    // remove existing
+    const existing = document.getElementById("regMsgBox");
+    if (existing) existing.remove();
+
+    const box = document.createElement("div");
+    box.id = "regMsgBox";
+    box.className = "msg-box alert alert-" + (type === "success" ? "success" : "danger");
+    box.textContent = msg;
+
+    const card = document.querySelector(".form-card");
+    // place at the top of card, under Back link and heading
+    const heading = card.querySelector("h3");
+    heading.insertAdjacentElement("afterend", box);
+
+    // focus optional field
+    if (focusField && typeof focusField.focus === "function") {
+      focusField.focus();
+      if (focusField.select) focusField.select();
+    }
+
+    // auto-dismiss for success, keep error visible a bit longer
+    clearTimeout(box._timer);
+    box._timer = setTimeout(() => {
+      if (box && box.parentNode) box.remove();
+    }, type === "success" ? 2200 : 4200);
+  }
+
+  // simple email pattern check
+  function isValidEmail(e) {
+    // lightweight check — avoid heavy regex so it doesn't block
+    return /\S+@\S+\.\S+/.test(e);
+  }
+
+  // Main registration function (no alert())
+  async function registerUser() {
+    const nameEl = document.getElementById("name");
+    const emailEl = document.getElementById("email");
+    const passEl = document.getElementById("password");
+    const confEl = document.getElementById("confirm");
+    const counterEl = document.getElementById("counter");
+    const statusEl = document.getElementById("status");
+    const createBtn = document.getElementById("createBtn");
+
+    const name   = nameEl.value.trim();
+    const email  = emailEl.value.trim();
+    const pass   = passEl.value;
+    const conf   = confEl.value;
+    const counter = counterEl.value;
+    const status  = statusEl.value;
+
+    // basic validation with inline messages
+    if (!name) return showMessage("Please enter full name.", "danger", nameEl);
+    if (!email) return showMessage("Please enter email address.", "danger", emailEl);
+    if (!isValidEmail(email)) return showMessage("Please enter a valid email address.", "danger", emailEl);
+    if (!pass) return showMessage("Please enter a password.", "danger", passEl);
+    if (!conf) return showMessage("Please confirm the password.", "danger", confEl);
+    if (pass !== conf) return showMessage("Passwords do not match.", "danger", confEl);
+    if (!counter) return showMessage("Please select counter location.", "danger", counterEl);
+
+    // disable button to prevent double clicks
+    createBtn.disabled = true;
+    createBtn.textContent = "Creating...";
+
+    try {
+      // call Electron API (preload) — expected to return success truthy or throw
+      const result = await window.electronAPI.registerUser({
+        name,
+        email,
+        password: pass,
+        counter,
+        status
+      });
+
+      // success: show success message then redirect to login
+      showMessage("🎉 User created successfully! Redirecting to login...", "success");
+      setTimeout(() => {
+        window.location.replace("login.html");
+      }, 1000);
+
+    } catch (err) {
+      // show a friendly error — avoid blocking alert()
+      const message = (err && err.message) ? err.message : String(err);
+      showMessage("Unable to register user: " + message, "danger", emailEl);
+      console.error("Register error:", err);
+    } finally {
+      createBtn.disabled = false;
+      createBtn.textContent = "Create User";
+    }
+  }
+
+  // Allow Enter key to submit anywhere inside the form
+  document.getElementById("registerForm").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      registerUser();
+    }
+  });
+
+  // Remove any global modal/blur hacks on this page — they caused focus freeze in Electron.
+</script>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+[2025-11-17T17:54:50.076Z] 🟢 App ready
+[2025-11-17T17:54:50.079Z] 🟢 createWindow() called
+[2025-11-17T17:54:50.127Z] 🟢 Loading file: C:\Users\ACER\Desktop\bloodBank\pages\index.html
+[2025-11-17T17:54:50.302Z] ✅ index.html loaded successfully
+[2025-11-17T17:58:42.679Z] 🟢 App ready
+[2025-11-17T17:58:42.681Z] 🟢 createWindow() called
+[2025-11-17T17:58:42.734Z] 🟢 Loading file: C:\Users\ACER\Desktop\bloodBank\pages\index.html
+[2025-11-17T17:58:42.872Z] ✅ index.html loaded successfully
+[2025-11-17T18:07:01.585Z] 🟢 App ready
+[2025-11-17T18:07:01.587Z] 🟢 createWindow() called
+[2025-11-17T18:07:01.674Z] 🟢 Loading file: C:\Users\ACER\Desktop\bloodBank\pages\index.html
+[2025-11-17T18:07:01.867Z] ✅ index.html loaded successfully
+[2025-11-17T18:07:04.325Z] 🔴 All windows closed
